@@ -370,7 +370,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // Обновление только по просьбе пользователя: меню «Блокнот» → «Проверить обновления…» (⌘U).
     @objc func checkUpdates() {
-        guard let u = URL(string: "https://raw.githubusercontent.com/kupchiktolya/notepad/main/index.html?t=\(Int(Date().timeIntervalSince1970))") else { return }
+        guard let u = URL(string: "https://raw.githubusercontent.com/one16creator/notepad/main/index.html?t=\(Int(Date().timeIntervalSince1970))") else { return }
         var req = URLRequest(url: u)
         req.cachePolicy = .reloadIgnoringLocalCacheData
         req.timeoutInterval = 15
