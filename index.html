@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--blocknot-version:10-->
+<!--blocknot-version:11-->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -32,17 +32,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .app{display:flex;flex-direction:column;height:100vh;padding:0 14px 14px}
 .top{display:flex;align-items:center;gap:8px;height:56px;padding:8px 0 0 78px;flex:none;-webkit-app-region:drag}
 .top button,.tab{-webkit-app-region:no-drag}
-/* native: macOS window buttons are measured: centre 14pt from top (AX frames 16x16 at y=6), right edge 62pt. Row content box = 28pt, centre = 14pt */
-.native{--ctl:22px}
-.native .top{height:29px;margin:0 -14px 12px;padding:0 14px 0 74px;gap:6px;box-sizing:border-box;background:var(--hover);border-bottom:1px solid var(--line)}
-.native .tabs{padding:0;gap:4px;align-items:center}
-.native .tab,.native .pill{height:var(--ctl);font-size:13px}
-.native .tab{padding:0 6px 0 12px;gap:6px}
-.native .tab.on{box-shadow:0 0 0 1px var(--line)}
-.native .pill{padding:0 12px;box-shadow:0 0 0 1px var(--line)}
-.native .pill.dark{box-shadow:none}
-.native .top .icon-btn{width:var(--ctl);height:var(--ctl);font-size:17px}
-.native .tab .x{width:16px;height:16px}
+/* native: верх окна (28pt) занимают только кнопки macOS; вкладки и «Открыть/Сохранить» идут отдельной строкой ниже */
+.native .top{height:78px;padding:28px 0 10px 0;gap:8px;box-sizing:border-box}
+.native .tabs{padding:4px;margin:-4px;gap:4px;align-items:center}
 .tabs{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 8px 0 16px;border-radius:var(--br);font-size:14px;color:var(--ink2);max-width:200px;flex:none;cursor:default;user-select:none}
