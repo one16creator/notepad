@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--blocknot-version:9-->
+<!--blocknot-version:10-->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tab .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab .ud{display:none;width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .tab.unsaved .ud{display:block}
-.tab .x{width:20px;height:20px;border-radius:50%;font-size:15px;line-height:1;color:var(--mute);opacity:0;flex:none}
+.tab .x{width:20px;height:20px;border-radius:50%;font-size:15px;line-height:1;display:grid;place-items:center;padding:0 0 1px;color:var(--mute);opacity:0;flex:none}
 .tab:hover .x,.tab.on .x{opacity:1}
 .tab .x:hover{background:var(--hover2);color:var(--ink)}
 .spacer{flex:1;min-width:8px}
@@ -142,7 +142,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .welcome{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--mute)}
 .welcome h2{font-size:26px;font-weight:500;color:var(--ink);margin-bottom:8px}
 .welcome p{margin-bottom:18px}
-.status{display:flex;justify-content:space-between;padding:9px 20px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.status{display:flex;justify-content:space-between;align-items:center;padding:9px 20px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 .status .ok::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#34c759;margin-right:6px}
 .status .wait::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px}
 
@@ -192,7 +192,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="app" id="app" style="display:none">
   <div class="top">
     <div class="tabs" id="tabs"></div>
-    <button class="icon-btn" id="newTab" title="Новая вкладка: с форматированием или простой текст">＋</button>
+    <button class="icon-btn" id="newTab" title="Новая вкладка: с форматированием или простой текст"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <div class="spacer"></div>
     <button class="pill" id="openBtn" title="⌘O">Открыть</button>
     <button class="pill dark" id="saveBtn" title="⌘S">Сохранить</button>
@@ -363,7 +363,8 @@ function renderHead(){
 }
 function updateCount(){
   const v=$("#ed").innerText.replace(/\n+$/,""); const w=(v.trim().match(/\S+/g)||[]).length;
-  $("#count").textContent = `${w} слов · ${v.length} симв.`;
+  const n10=w%10,n100=w%100; const word=(n10===1&&n100!==11)?"слово":(n10>=2&&n10<=4&&(n100<10||n100>=20))?"слова":"слов";
+  $("#count").textContent = `${w} ${word} · ${v.length} симв.`;
 }
 function setStatus(kind){
   const s=$("#saved");
