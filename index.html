@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--blocknot-version:8-->
+<!--blocknot-version:9-->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -15,7 +15,7 @@
   --card:rgba(255,255,255,.62); --card-solid:#fff;
   --ink:#141414; --mute:#6b6b68; --line:rgba(0,0,0,.07);
   --accent:#ee4b2b; --accent-soft:rgba(238,75,43,.12);
-  --r:16px; --br:8px; --surf:#fff; --hover:rgba(0,0,0,.045); --hover2:rgba(0,0,0,.07); --ink2:#3a3a38; --code:#f2f2f0; --on-ink:#fff;
+  --r:22px; --br:999px; --surf:#fff; --hover:rgba(0,0,0,.045); --hover2:rgba(0,0,0,.07); --ink2:#3a3a38; --code:#f2f2f0; --on-ink:#fff;
 }
 :root[data-theme=dark]{
   --bg1:#1d1d1f; --bg2:#121214; --card:rgba(46,46,48,.72); --card-solid:#252527;
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top{display:flex;align-items:center;gap:8px;height:56px;padding:8px 0 0 78px;flex:none;-webkit-app-region:drag}
 .top button,.tab{-webkit-app-region:no-drag}
 /* native: macOS window buttons are measured: centre 14pt from top (AX frames 16x16 at y=6), right edge 62pt. Row content box = 28pt, centre = 14pt */
-.native{--br:6px;--ctl:22px}
+.native{--ctl:22px}
 .native .top{height:29px;margin:0 -14px 12px;padding:0 14px 0 74px;gap:6px;box-sizing:border-box;background:var(--hover);border-bottom:1px solid var(--line)}
 .native .tabs{padding:0;gap:4px;align-items:center}
 .native .tab,.native .pill{height:var(--ctl);font-size:13px}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tab .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab .ud{display:none;width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 .tab.unsaved .ud{display:block}
-.tab .x{width:20px;height:20px;border-radius:5px;font-size:15px;line-height:1;color:var(--mute);opacity:0;flex:none}
+.tab .x{width:20px;height:20px;border-radius:50%;font-size:15px;line-height:1;color:var(--mute);opacity:0;flex:none}
 .tab:hover .x,.tab.on .x{opacity:1}
 .tab .x:hover{background:var(--hover2);color:var(--ink)}
 .spacer{flex:1;min-width:8px}
@@ -104,11 +104,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .crumb{flex:1;min-width:0;display:flex;flex-direction:column}
 .crumb .t{font-size:16px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumb .s{font-size:12px;color:var(--mute)}
-.tools{display:flex;gap:2px;padding:4px;border-radius:calc(var(--br) + 3px);background:var(--hover)}
+.tools{display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--hover)}
 .tools button{min-width:32px;height:30px;padding:0 9px;border-radius:var(--br);font-size:14px;color:var(--ink2)}
 .tools button:hover{background:var(--surf)}
 .tools b{font-weight:700}.tools i{font-style:italic;font-family:Georgia,serif}
-.seg{display:flex;padding:4px;border-radius:calc(var(--br) + 3px);background:var(--hover2);margin-left:6px}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--hover2);margin-left:6px}
 .seg button{height:30px;padding:0 14px;border-radius:var(--br);font-size:13.5px;color:var(--ink2)}
 .seg button.on{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .pane{flex:1;position:relative;overflow:hidden}
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .szs .aa{font-size:12px;line-height:1}.szs .aa.big{font-size:17px}
 #fsRange{-webkit-appearance:none;appearance:none;width:110px;height:4px;border-radius:99px;background:var(--hover2);outline:none;cursor:pointer}
 #fsRange::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--surf);box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.chip{height:24px;padding:0 10px;border-radius:6px;background:var(--hover2);color:var(--ink2);font-size:12px}
+.chip{height:24px;padding:0 10px;border-radius:999px;background:var(--hover2);color:var(--ink2);font-size:12px}
 .chip:hover{color:var(--ink)}
 #ed li.task{list-style:none;margin-left:-1.3em}
 #ed li.done{color:var(--mute);text-decoration:line-through}
@@ -163,7 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dlg{width:min(540px,92vw);background:var(--card-solid);border-radius:26px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
 .dlg h3{font-size:20px;font-weight:500}
 .crumbs{display:flex;flex-wrap:wrap;gap:2px;font-size:13px;color:var(--mute)}
-.crumbs button{padding:3px 8px;border-radius:6px}
+.crumbs button{padding:3px 8px;border-radius:999px}
 .crumbs button:hover{background:var(--hover2);color:var(--ink)}
 .crumbs button:last-child{color:var(--ink);font-weight:500}
 .crumbs span{align-self:center}

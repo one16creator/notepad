@@ -194,6 +194,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appItem.submenu = appMenu
         appMenu.addItem(withTitle: "О программе «Блокнот»", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
+        let upd = appMenu.addItem(withTitle: "Проверить обновления…", action: #selector(checkUpdates), keyEquivalent: "u")
+        upd.target = self
+        appMenu.addItem(NSMenuItem.separator())
         appMenu.addItem(withTitle: "Скрыть Блокнот", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(withTitle: "Выйти из Блокнота", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
@@ -363,6 +366,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let u: URL? = (resp == .OK) ? panel.url : nil
             reply(self.pathOrNull(u), nil)
         }
+    }
+
+    // Обновление только по просьбе пользователя: меню «Блокнот» → «Проверить обновления…» (⌘U).
+    @objc func checkUpdates() {
+        guard let u = URL(string: "https://raw.githubusercontent.com/kupchiktolya/notepad/main/index.html?t=\(Int(Date().timeIntervalSince1970))") else { return }
+        var req = URLRequest(url: u)
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        req.timeoutInterval = 15
+        URLSession.shared.dataTask(with: req) { [weak self] data, resp, _ in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                let alert = NSAlert()
+                guard let data = data, let http = resp as? HTTPURLResponse, http.statusCode == 200,
+                      let txt = String(data: data, encoding: .utf8) else {
+                    alert.messageText = "Не удалось проверить обновления"
+                    alert.informativeText = "Проверьте подключение к интернету и попробуйте ещё раз."
+                    alert.runModal()
+                    return
+                }
+                self.applyUpdate(txt) { res, _ in
+                    let d = res as? [String: Any]
+                    if (d?["ok"] as? Bool) == true {
+                        alert.messageText = "Блокнот обновлён"
+                        alert.informativeText = "Новая версия: \(d?["version"] ?? "")"
+                    } else {
+                        alert.messageText = "Обновлений нет"
+                        alert.informativeText = (d?["msg"] as? String) ?? ""
+                    }
+                    alert.runModal()
+                }
+            }
+        }.resume()
     }
 
     func applyUpdate(_ txt: String, _ reply: @escaping (Any?, String?) -> Void) {
