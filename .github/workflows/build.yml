@@ -1,0 +1,31 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          APP="Блокнот.app"; B="build/$APP/Contents"
+          mkdir -p "$B/MacOS" "$B/Resources"
+          swiftc -O -o "$B/MacOS/Blocknot" main.swift -framework Cocoa -framework WebKit -framework UniformTypeIdentifiers
+          cp Info.plist "$B/Info.plist"; cp index.html "$B/Resources/"; cp blocknot.icns "$B/Resources/"
+          codesign --force --sign - "build/$APP"
+          ditto -c -k --keepParent "build/$APP" Blocknot.zip
+      - name: Screenshot of the running app (best effort)
+        continue-on-error: true
+        run: |
+          open "build/Блокнот.app"; sleep 8
+          screencapture -x shot.png || true
+          osascript -e 'tell application "System Events" to get {position, size} of window 1 of (first process whose name is "Блокнот")' > window.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Blocknot
+          path: |
+            Blocknot.zip
+            shot.png
+            window.txt
