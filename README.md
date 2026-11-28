@@ -12,7 +12,7 @@
 
 ## Установка
 
-Нужен Mac с macOS 12 или новее. Откройте программу «Терминал», вставьте команду и нажмите Enter:
+Нужен Mac с macOS 11 или новее. Откройте программу «Терминал», вставьте команду и нажмите Enter:
 
 ```
 cd ~/Downloads && rm -rf notepad-main && curl -sL https://github.com/one16creator/notepad/archive/refs/heads/main.zip -o n.zip && ditto -xk n.zip . && cd notepad-main && bash build.sh
